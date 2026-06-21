@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Feliz Día del Padre · 2026</title>
+
+<!-- ===================================================================
+     FELIZ DÍA DEL PADRE 2026 — Timeline interactiva
+     Página de una sola columna, autocontenida (HTML + CSS + JS inline).
+     Tema: azul marino / negro con acentos amarillos.
+     -------------------------------------------------------------------
+     PUNTOS EDITABLES: busca los comentarios "EDIT:" a lo largo del
+     archivo. Solo el campo "year" de cada momento viene pre-rellenado
+     con datos EXIF reales; title / description / caption son tuyos.
+==================================================================== -->
+
+<!-- Tipografía: serif fuerte (Oswald display) + sans (Lato) + mono técnica (Space Mono).
+     Única dependencia externa permitida: Google Fonts. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Oswald:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+
+<style>
+  /* =========================================================
+     VARIABLES DE TEMA  (paleta masculina: azul marino / amarillo)
+     ========================================================= */
+  :root {
+    --bg-0:        #0a0e1a;   /* fondo casi negro / azul muy oscuro */
+    --bg-1:        #111827;   /* secciones */
+    --bg-2:        #1a2438;   /* tarjetas / azul profundo */
+    --bg-3:        #223150;   /* hover / bordes suaves */
+
+    --accent:      #ffd23f;   /* amarillo principal */
+    --accent-2:    #fbbf24;   /* amarillo secundario (ámbar) */
+    --accent-deep: #d99e00;   /* amarillo oscuro para detalles */
+
+    --blue:        #2b3a5c;   /* azul para gradientes de línea */
+    --blue-light:  #3b82f6;   /* azul brillante de apoyo */
+
+    --text:        #e5e7eb;   /* texto principal claro */
+    --text-soft:   #94a3b8;   /* texto secundario azul-gris */
+    --text-faint:  #64748b;   /* texto terciario */
+
+    --shadow-1:  0 10px 30px rgba(0, 0, 0, .55);
+    --shadow-2:  0 20px 50px rgba(0, 0, 0, .65);
+    --shadow-photo: 0 14px 34px rgba(2, 6, 23, .8);
+    --glow-accent: 0 0 22px rgba(255, 210, 63, .35);
+
+    --font-display: 'Oswald', 'Playfair Display', serif;
+    --font-body:    'Lato', system-ui, sans-serif;
+    --font-mono:    'Space Mono', ui-monospace, monospace;
+
+    --maxw: 1080px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg-0);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.65;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img { max-width: 100%; display: block; }
+
+  /* Patrón decorativo MUY tenue de fondo (símbolos de código) */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .04;
+    background-image:
+      radial-gradient(circle at 20% 30%, var(--accent) 0, transparent 35%),
+      radial-gradient(circle at 80% 70%, var(--blue-light) 0, transparent 35%);
+  }
+
+  .wrap { position: relative; z-index: 1; }
+
+  /* =========================================================
+     ICONOS DECORATIVOS (SVG inline reutilizables)
+     ========================================================= */
+  .icon { width: 28px; height: 28px; display: inline-block; vertical-align: middle; }
+  .icon path, .icon line, .icon circle, .icon rect, .icon polyline, .icon polygon {
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* =========================================================
+     HERO
+     ========================================================= */
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 24px 80px;
+    overflow: hidden;
+    background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(43, 58, 92, .55), transparent 60%),
+      linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 100%);
+  }
+
+  /* Watermarks decorativos del hero (íconos temáticos muy tenues) */
+  .hero-deco {
+    position: absolute;
+    color: var(--accent);
+    opacity: .07;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero-deco svg { width: 100%; height: 100%; display: block; }
+  .hero-deco.d1 { top: 8%;  left: 6%;  width: 90px;  transform: rotate(-12deg); }
+  .hero-deco.d2 { top: 14%; right: 8%; width: 80px;  transform: rotate(10deg); color: var(--blue-light); opacity: .09; }
+  .hero-deco.d3 { bottom: 16%; left: 10%; width: 76px; transform: rotate(8deg); }
+  .hero-deco.d4 { bottom: 12%; right: 9%; width: 96px; transform: rotate(-8deg); color: var(--blue-light); opacity: .08; }
+
+  .hero-inner { position: relative; z-index: 2; max-width: 820px; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .42em;
+    font-size: .8rem;
+    color: var(--accent);
+    margin: 0 0 22px;
+    padding-left: .42em;
+  }
+  .eyebrow .tag { opacity: .6; }
+
+  .hero-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    line-height: .95;
+    font-size: clamp(4rem, 18vw, 11rem);
+    margin: 0;
+    color: var(--accent);
+    text-shadow: var(--glow-accent);
+  }
+
+  /* Logo Autobot en el hero, sobre azul */
+  .hero-autobot {
+    width: clamp(64px, 12vw, 104px);
+    margin: 6px auto 18px;
+    filter: drop-shadow(0 6px 18px rgba(255, 210, 63, .25));
+  }
+
+  .hero-sub {
+    font-family: var(--font-body);
+    font-weight: 300;
+    font-size: clamp(1.05rem, 2.4vw, 1.4rem);
+    color: var(--text);
+    margin: 18px auto 0;
+    max-width: 560px;
+  }
+
+  .hero-date {
+    font-family: var(--font-mono);
+    font-size: .95rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-top: 26px;
+  }
+  .hero-date::before,
+  .hero-date::after { content: "·"; color: var(--accent); margin: 0 .8em; }
+
+  /* Fila de mini-iconos temáticos bajo la fecha */
+  .hero-icons {
+    display: flex;
+    gap: 22px;
+    justify-content: center;
+    margin-top: 34px;
+    color: var(--text-soft);
+  }
+  .hero-icons .icon { width: 26px; height: 26px; opacity: .65; transition: color .3s, opacity .3s, transform .3s; }
+  .hero-icons .icon:hover { color: var(--accent); opacity: 1; transform: translateY(-3px); }
+
+  /* Flecha "scroll down" animada */
+  .scroll-cue {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: .7rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+  }
+  .scroll-cue .chev {
+    width: 24px; height: 24px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: rotate(45deg);
+    animation: bob 1.8s infinite ease-in-out;
+  }
+  @keyframes bob {
+    0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: .4; }
+    50%      { transform: rotate(45deg) translate(5px, 5px); opacity: 1; }
+  }
+
+  /* =========================================================
+     SEPARADOR temático entre secciones
+     ========================================================= */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 70px 24px 10px;
+    color: var(--accent);
+  }
+  .divider .line { height: 1px; width: min(160px, 22vw); background: linear-gradient(90deg, transparent, var(--accent-deep)); }
+  .divider .line.r { background: linear-gradient(270deg, transparent, var(--accent-deep)); }
+  .divider .icon { width: 30px; height: 30px; }
+
+  /* =========================================================
+     TIMELINE
+     ========================================================= */
+  .timeline-section { padding: 20px 24px 60px; }
+
+  .section-head {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 60px;
+  }
+  .section-head h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+  .section-head h2 .num { color: var(--accent); }
+  .section-head p {
+    color: var(--text-soft);
+    font-size: 1.05rem;
+    margin: 0;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 20px 0 40px;
+  }
+
+  /* Riel central de la línea */
+  .timeline::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    background: var(--bg-3);
+    border-radius: 3px;
+  }
+  /* Línea que se "dibuja" con el scroll (azul -> amarillo) */
+  .timeline-progress {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 0;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, var(--blue) 0%, var(--blue-light) 40%, var(--accent) 100%);
+    border-radius: 3px;
+    box-shadow: var(--glow-accent);
+    z-index: 1;
+    transition: height .15s linear;
+  }
+
+  .moment {
+    position: relative;
+    width: 50%;
+    padding: 22px 48px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .moment.in { opacity: 1; transform: translateY(0); }
+
+  .moment.left  { left: 0;  text-align: right; }
+  .moment.right { left: 50%; text-align: left; }
+
+  /* Punto en la línea */
+  .moment::after {
+    content: "";
+    position: absolute;
+    top: 40px;
+    width: 18px; height: 18px;
+    background: var(--bg-0);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    box-shadow: var(--glow-accent);
+    z-index: 2;
+  }
+  .moment.left::after  { right: -9px; }
+  .moment.right::after { left: -9px; }
+
+  /* Tarjeta */
+  .card {
+    display: inline-block;
+    background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+    border: 1px solid var(--bg-3);
+    border-radius: 16px;
+    padding: 18px 18px 22px;
+    box-shadow: var(--shadow-1);
+    max-width: 360px;
+    text-align: left;
+  }
+
+  /* Polaroid */
+  .polaroid {
+    background: #f6f7fb;
+    padding: 10px 10px 0;
+    border-radius: 4px;
+    box-shadow: var(--shadow-photo);
+    transform: rotate(var(--rot, -3deg));
+    transition: transform .4s ease;
+    margin-bottom: 14px;
+  }
+  .card:hover .polaroid { transform: rotate(0deg) scale(1.02); }
+  .polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 2px;
+    background: var(--bg-3);
+  }
+  .polaroid .film {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    color: #1a2438;
+    text-align: center;
+    padding: 9px 4px 11px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  .year {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--accent);
+    letter-spacing: .04em;
+    margin: 2px 0 6px;
+  }
+  .card h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    font-size: 1.2rem;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+  .card .desc { color: var(--text-soft); font-size: .98rem; margin: 0 0 10px; min-height: 4px; }
+  .card .caption {
+    font-style: italic;
+    color: var(--text-soft);
+    font-size: .86rem;
+    border-left: 2px solid var(--accent-deep);
+    padding-left: 10px;
+    opacity: .9;
+  }
+  .card .caption:empty,
+  .card .desc:empty { display: none; }
+
+  /* =========================================================
+     CLOSING
+     ========================================================= */
+  .closing {
+    position: relative;
+    text-align: center;
+    padding: 90px 24px 100px;
+    background:
+      radial-gradient(900px 500px at 50% 120%, rgba(255, 210, 63, .10), transparent 60%),
+      linear-gradient(180deg, var(--bg-1) 0%, var(--bg-0) 100%);
+    overflow: hidden;
+  }
+  .closing-deco {
+    position: absolute;
+    color: var(--blue-light);
+    opacity: .06;
+    pointer-events: none;
+  }
+  .closing-deco.c1 { top: 12%; left: 8%; width: 90px; transform: rotate(-10deg); }
+  .closing-deco.c2 { bottom: 12%; right: 8%; width: 90px; transform: rotate(12deg); color: var(--accent); opacity: .08; }
+
+  .closing-card {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    margin: 0 auto;
+    background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
+    border: 1px solid var(--bg-3);
+    border-radius: 20px;
+    padding: 50px 36px;
+    box-shadow: var(--shadow-2);
+  }
+  /* Autobot animado en lugar del corazón */
+  .closing-autobot {
+    width: 64px;
+    margin: 0 auto 24px;
+    animation: pulse 2.4s infinite ease-in-out;
+    filter: drop-shadow(0 0 16px rgba(255, 210, 63, .4));
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.12); }
+  }
+  .closing-card h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-size: clamp(1.7rem, 5vw, 2.6rem);
+    margin: 0 0 18px;
+    color: var(--accent);
+  }
+  .closing-card p {
+    color: var(--text);
+    font-size: 1.08rem;
+    margin: 0 0 14px;
+  }
+  .signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--text);
+    margin-top: 28px;
+  }
+  .signature .by { color: var(--accent); font-style: normal; }
+
+  /* =========================================================
+     FOOTER
+     ========================================================= */
+  footer {
+    text-align: center;
+    padding: 38px 24px 46px;
+    color: var(--text-soft);
+    font-family: var(--font-mono);
+    font-size: .8rem;
+    letter-spacing: .08em;
+    background: var(--bg-0);
+    border-top: 1px solid var(--bg-2);
+  }
+  footer .ic { color: var(--accent); }
+
+  /* =========================================================
+     BOTÓN FLOTANTE DE MÚSICA
+     ========================================================= */
+  .music-btn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    z-index: 50;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: var(--bg-2);
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-1), var(--glow-accent);
+    transition: transform .25s ease, background .25s ease;
+  }
+  .music-btn:hover { transform: scale(1.08); background: var(--bg-3); }
+  .music-btn svg { width: 24px; height: 24px; }
+  .music-btn .disc {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px dashed rgba(255, 210, 63, .35);
+    opacity: 0;
+  }
+  .music-btn.playing .disc { opacity: 1; animation: spin 3.5s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .icon-pause { display: none; }
+  .music-btn.playing .icon-play  { display: none; }
+  .music-btn.playing .icon-pause { display: block; }
+
+  /* =========================================================
+     RESPONSIVE  (breakpoint 680px → timeline alineada a la izq.)
+     ========================================================= */
+  @media (max-width: 680px) {
+    .timeline::before,
+    .timeline-progress { left: 22px; }
+
+    .moment {
+      width: 100%;
+      left: 0 !important;
+      text-align: left !important;
+      padding: 18px 12px 18px 52px;
+    }
+    .moment.left::after,
+    .moment.right::after { left: 13px; right: auto; }
+
+    .card { max-width: 100%; display: block; }
+
+    .hero-deco { display: none; }
+    .hero-icons { gap: 16px; flex-wrap: wrap; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-cue .chev, .closing-autobot, .music-btn.playing .disc { animation: none; }
+    .moment { transition: opacity .4s ease; transform: none; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <!-- Watermarks decorativos temáticos (controlador, cámara, bici, claqueta) -->
+    <div class="hero-deco d1" aria-hidden="true">
+      <!-- PlayStation controller -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4l-.7 4.6A2.5 2.5 0 0 1 18.8 19c-.9 0-1.7-.5-2.1-1.3L16 16.5H8l-.7 1.2C6.9 18.5 6.1 19 5.2 19a2.5 2.5 0 0 1-2.5-2.4L2 13a4 4 0 0 1 4-4Z"/><line x1="6.5" y1="11.5" x2="6.5" y2="14"/><line x1="5.25" y1="12.75" x2="7.75" y2="12.75"/><circle cx="16.5" cy="11.8" r=".7" fill="currentColor"/><circle cx="18.3" cy="13.6" r=".7" fill="currentColor"/></svg>
+    </div>
+    <div class="hero-deco d2" aria-hidden="true">
+      <!-- Camera -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.2-1.8A2 2 0 0 1 9.9 3.3h4.2a2 2 0 0 1 1.7.9L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.5" r="3.4"/></svg>
+    </div>
+    <div class="hero-deco d3" aria-hidden="true">
+      <!-- Bicycle -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 8h5l3.5 9M9 8l2.5 5.5h5"/><circle cx="14" cy="6" r="1" fill="currentColor"/></svg>
+    </div>
+    <div class="hero-deco d4" aria-hidden="true">
+      <!-- Clapperboard -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M3 9 4.5 4.6a1 1 0 0 1 1.2-.7l13.6 2.6a1 1 0 0 1 .8 1.2L21 9"/><path d="m7 4.4 1.6 4M11.5 5.2l1.6 4M16 6l1.6 4"/></svg>
+    </div>
+
+    <div class="hero-inner">
+      <!-- EDIT: eyebrow del hero -->
+      <p class="eyebrow"><span class="tag">&lt;/&gt;</span> Feliz Día del Padre</p>
+
+      <!-- EDIT: nombre principal (placeholder "PAPÁ") -->
+      <h1 class="hero-name">PAPÁ</h1>
+
+      <!-- Logo Autobot (Transformers), amarillo sobre azul -->
+      <div class="hero-autobot" aria-label="Autobot">
+        <svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" role="img">
+          <polygon fill="var(--accent)" points="50,4 56,13 56,4 70,16 63,29 72,40 58,52 60,67 50,104 40,67 42,52 28,40 37,29 30,16 44,4 44,13"/>
+          <polygon fill="var(--bg-0)" points="51,35 63,40 60,47 51,45"/>
+          <polygon fill="var(--bg-0)" points="49,35 37,40 40,47 49,45"/>
+          <polygon fill="var(--bg-0)" points="50,58 54,67 50,86 46,67"/>
+        </svg>
+      </div>
+
+      <!-- EDIT: subtítulo -->
+      <p class="hero-sub">Un recorrido por los momentos que compartimos: partidas, pedaladas, cámaras, pantallas y kilómetros de carretera juntos.</p>
+
+      <!-- EDIT: fecha -->
+      <p class="hero-date">Día del Padre 2026</p>
+
+      <!-- Mini-iconos temáticos -->
+      <div class="hero-icons" aria-hidden="true">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4l-.7 4.6A2.5 2.5 0 0 1 18.8 19c-.9 0-1.7-.5-2.1-1.3L16 16.5H8l-.7 1.2C6.9 18.5 6.1 19 5.2 19a2.5 2.5 0 0 1-2.5-2.4L2 13a4 4 0 0 1 4-4Z"/><line x1="6.5" y1="11.5" x2="6.5" y2="14"/><line x1="5.25" y1="12.75" x2="7.75" y2="12.75"/><circle cx="16.5" cy="11.8" r=".7" fill="currentColor"/><circle cx="18.3" cy="13.6" r=".7" fill="currentColor"/></svg></span>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.2-1.8A2 2 0 0 1 9.9 3.3h4.2a2 2 0 0 1 1.7.9L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.5" r="3.4"/></svg></span>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3.5"/><circle cx="18.5" cy="17" r="3.5"/><path d="M5.5 17 9 8h5l3.5 9M9 8l2.5 5.5h5"/></svg></span>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/></svg></span>
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="5.6" r="1.4"/><circle cx="12" cy="18.4" r="1.4"/><circle cx="5.6" cy="12" r="1.4"/><circle cx="18.4" cy="12" r="1.4"/></svg></span>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true">
+      <span>scroll</span>
+      <span class="chev"></span>
+    </div>
+  </header>
+
+  <!-- ================= SEPARADOR ================= -->
+  <div class="divider" aria-hidden="true">
+    <span class="line"></span>
+    <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 7 4 12 9 17"/><polyline points="15 7 20 12 15 17"/></svg></span>
+    <span class="line r"></span>
+  </div>
+
+  <!-- ================= TIMELINE ================= -->
+  <main class="timeline-section">
+    <div class="section-head">
+      <!-- EDIT: título de la sección -->
+      <h2><span class="num">37</span> Capturas del tiempo</h2>
+      <!-- EDIT: descripción de la sección -->
+      <p>Cada foto, un recuerdo. Desplázate para revivir nuestra historia, año a año.</p>
+    </div>
+
+    <div class="timeline" id="timeline">
+      <div class="timeline-progress" id="timelineProgress"></div>
+      <!-- Los momentos se generan dinámicamente desde el array "moments" (ver JS). -->
+    </div>
+  </main>
+
+  <!-- ================= CLOSING ================= -->
+  <section class="closing">
+    <div class="closing-deco c1" aria-hidden="true">
+      <!-- Film reel -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><circle cx="12" cy="6" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="6" cy="12" r="1.5"/><circle cx="18" cy="12" r="1.5"/></svg>
+    </div>
+    <div class="closing-deco c2" aria-hidden="true">
+      <!-- Code braces -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-.7 2.5-2 3 1.3.5 2 1.5 2 3v2c0 2 1 3 3 3"/><path d="M16 4c2 0 3 1 3 3v2c0 1.5.7 2.5 2 3-1.3.5-2 1.5-2 3v2c0 2-1 3-3 3"/></svg>
+    </div>
+
+    <div class="closing-card">
+      <!-- Autobot animado en lugar del corazón -->
+      <div class="closing-autobot" aria-label="Autobot">
+        <svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" role="img">
+          <polygon fill="var(--accent)" points="50,4 56,13 56,4 70,16 63,29 72,40 58,52 60,67 50,104 40,67 42,52 28,40 37,29 30,16 44,4 44,13"/>
+          <polygon fill="var(--bg-1)" points="51,35 63,40 60,47 51,45"/>
+          <polygon fill="var(--bg-1)" points="49,35 37,40 40,47 49,45"/>
+          <polygon fill="var(--bg-1)" points="50,58 54,67 50,86 46,67"/>
+        </svg>
+      </div>
+
+      <!-- EDIT: título del cierre -->
+      <h2>Gracias por todo, papá</h2>
+      <!-- EDIT: mensaje de cierre -->
+      <p>Por enseñarme a jugar, a pedalear, a mirar a través de una cámara y a no rendirme nunca. Por cada partida, cada película y cada línea de código de esta vida que escribimos juntos.</p>
+      <p>Más que mi padre, eres mi mejor compañero de equipo.</p>
+
+      <!-- EDIT: firma -->
+      <p class="signature">Con mucho cariño,<br><span class="by">Mateo</span></p>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <!-- EDIT: texto del footer -->
+    Hecho con <span class="ic">&lt;3</span> y mucho <span class="ic">&lt;/&gt;</span> &nbsp;·&nbsp; Día del Padre 2026
+  </footer>
+
+</div><!-- /.wrap -->
+
+<!-- ================= BOTÓN DE MÚSICA ================= -->
+<button class="music-btn" id="musicBtn" aria-label="Reproducir música" title="Música">
+  <span class="disc"></span>
+  <svg class="icon-play"  viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+  <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+</button>
+
+<!-- EDIT: pon aquí tu canción real.
+     Hay un archivo ya presente en /audio. Cambia el src por el nombre
+     que prefieras (p. ej. audio/cancion.mp3). -->
+<audio id="audio" loop preload="none">
+  <source src="audio/Beautiful%20Boy%20(Darling%20Boy)%20(Ultimate%20Mix).mp3" type="audio/mpeg" />
+  <!-- EDIT: alternativa simple -> <source src="audio/cancion.mp3" type="audio/mpeg" /> -->
+</audio>
+
+<script>
+/* ===================================================================
+   DATOS — array de momentos.
+   Solo "year" viene pre-rellenado con datos EXIF reales (DateTimeOriginal).
+   Rellena title / description / caption donde veas "EDIT".
+   El orden de archivos se respeta tal cual (1.jpeg ... 37.jpeg).
+=================================================================== */
+const moments = [
+  { src: "images/1.jpeg", year: "2004", title: "Momento 1", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/2.jpeg", year: "2004", title: "Momento 2", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/3.jpeg", year: "2005", title: "Momento 3", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/4.jpeg", year: "2005", title: "Momento 4", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/5.jpeg", year: "2006", title: "Momento 5", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/6.jpeg", year: "2006", title: "Momento 6", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/7.jpeg", year: "2006", title: "Momento 7", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/8.jpeg", year: "2007", title: "Momento 8", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/9.jpeg", year: "2008", title: "Momento 9", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/10.jpeg", year: "2008", title: "Momento 10", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/11.jpeg", year: "2008", title: "Momento 11", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/12.jpeg", year: "2008", title: "Momento 12", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/13.jpeg", year: "2008", title: "Momento 13", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/14.jpeg", year: "2009", title: "Momento 14", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/15.jpeg", year: "2009", title: "Momento 15", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/16.jpeg", year: "2009", title: "Momento 16", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/17.jpeg", year: "2009", title: "Momento 17", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/18.jpeg", year: "2009", title: "Momento 18", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/19.jpeg", year: "2009", title: "Momento 19", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/20.jpeg", year: "2011", title: "Momento 20", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/21.jpeg", year: "2012", title: "Momento 21", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/22.jpeg", year: "2013", title: "Momento 22", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/23.jpeg", year: "2015", title: "Momento 23", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/24.jpeg", year: "2019", title: "Momento 24", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/25.jpeg", year: "2020", title: "Momento 25", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/26.jpeg", year: "2021", title: "Momento 26", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/27.jpeg", year: "2022", title: "Momento 27", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/28.jpeg", year: "2022", title: "Momento 28", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/29.jpeg", year: "2022", title: "Momento 29", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/30.jpeg", year: "2022", title: "Momento 30", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/31.jpeg", year: "2023", title: "Momento 31", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/32.jpeg", year: "2023", title: "Momento 32", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/33.jpeg", year: "2025", title: "Momento 33", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/34.jpeg", year: "2025", title: "Momento 34", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/35.jpeg", year: "2026", title: "Momento 35", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/36.jpeg", year: "2026", title: "Momento 36", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/37.jpeg", year: "2026", title: "Momento 37", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+];
+
+/* ===================================================================
+   GENERACIÓN DINÁMICA DE LA TIMELINE
+=================================================================== */
+const timeline = document.getElementById("timeline");
+const rotations = [-3, 2.5, -2, 3, -3.5, 2]; // rotaciones polaroid alternas
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"]/g, c => (
+    { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]
+  ));
+}
+
+moments.forEach((m, i) => {
+  const side = i % 2 === 0 ? "left" : "right";
+  const rot = rotations[i % rotations.length] + "deg";
+
+  const el = document.createElement("article");
+  el.className = "moment " + side;
+
+  el.innerHTML = `
+    <div class="card">
+      <div class="polaroid" style="--rot:${rot}">
+        <img src="${m.src}" alt="${escapeHtml(m.title)}" loading="lazy" />
+        <div class="film">${escapeHtml(m.year)}</div>
+      </div>
+      <div class="year">${escapeHtml(m.year)}</div>
+      <h3>${escapeHtml(m.title)}</h3>
+      <p class="desc">${escapeHtml(m.description || "")}</p>
+      <p class="caption">${escapeHtml(m.caption || "")}</p>
+    </div>
+  `;
+  timeline.appendChild(el);
+});
+
+/* ===================================================================
+   FADE-IN con IntersectionObserver
+=================================================================== */
+const momentEls = document.querySelectorAll(".moment");
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in");
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.18, rootMargin: "0px 0px -8% 0px" });
+
+momentEls.forEach(el => io.observe(el));
+
+/* ===================================================================
+   LÍNEA QUE SE "DIBUJA" PROGRESIVAMENTE CON EL SCROLL
+=================================================================== */
+const progress = document.getElementById("timelineProgress");
+
+function drawTimeline() {
+  const rect = timeline.getBoundingClientRect();
+  const vh = window.innerHeight;
+  // Punto de referencia: mitad de la pantalla
+  const start = rect.top - vh * 0.5;
+  const total = rect.height;
+  let pct = (-start) / total;
+  pct = Math.max(0, Math.min(1, pct));
+  progress.style.height = (pct * total) + "px";
+}
+
+let ticking = false;
+function onScroll() {
+  if (!ticking) {
+    window.requestAnimationFrame(() => { drawTimeline(); ticking = false; });
+    ticking = true;
+  }
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", drawTimeline);
+drawTimeline();
+
+/* ===================================================================
+   REPRODUCTOR DE MÚSICA FLOTANTE
+=================================================================== */
+const musicBtn = document.getElementById("musicBtn");
+const audio = document.getElementById("audio");
+
+musicBtn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play().then(() => {
+      musicBtn.classList.add("playing");
+      musicBtn.setAttribute("aria-label", "Pausar música");
+    }).catch(err => {
+      console.warn("No se pudo reproducir el audio:", err);
+    });
+  } else {
+    audio.pause();
+    musicBtn.classList.remove("playing");
+    musicBtn.setAttribute("aria-label", "Reproducir música");
+  }
+});
+</script>
+</body>
+</html>

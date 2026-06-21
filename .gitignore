@@ -1,0 +1,19 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editores / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs / temporales
+*.log
+Thumbs.db
+
+# NOTA: images/ y audio/ NO se ignoran — deben subirse al repo.
