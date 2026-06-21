@@ -151,13 +151,6 @@
     text-shadow: var(--glow-accent);
   }
 
-  /* Logo Autobot en el hero, sobre azul */
-  .hero-autobot {
-    width: clamp(64px, 12vw, 104px);
-    margin: 6px auto 18px;
-    filter: drop-shadow(0 6px 18px rgba(255, 210, 63, .25));
-  }
-
   .hero-sub {
     font-family: var(--font-body);
     font-weight: 300;
@@ -345,8 +338,8 @@
   .card:hover .polaroid { transform: rotate(0deg) scale(1.02); }
   .polaroid img {
     width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
+    height: auto;          /* respeta el aspect ratio original de la foto */
+    display: block;
     border-radius: 2px;
     background: var(--bg-3);
   }
@@ -421,8 +414,8 @@
     padding: 50px 36px;
     box-shadow: var(--shadow-2);
   }
-  /* Autobot animado en lugar del corazón */
-  .closing-autobot {
+  /* Icono animado del cierre (carrete de cine) */
+  .closing-icon {
     width: 64px;
     margin: 0 auto 24px;
     animation: pulse 2.4s infinite ease-in-out;
@@ -528,7 +521,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .scroll-cue .chev, .closing-autobot, .music-btn.playing .disc { animation: none; }
+    .scroll-cue .chev, .closing-icon, .music-btn.playing .disc { animation: none; }
     .moment { transition: opacity .4s ease; transform: none; }
   }
 </style>
@@ -559,23 +552,13 @@
 
     <div class="hero-inner">
       <!-- EDIT: eyebrow del hero -->
-      <p class="eyebrow"><span class="tag">&lt;/&gt;</span> Feliz Día del Padre</p>
+      <p class="eyebrow"><span class="tag">&lt;/&gt;</span> Feliz Día Cholasooo</p>
 
       <!-- EDIT: nombre principal (placeholder "PAPÁ") -->
-      <h1 class="hero-name">PAPÁ</h1>
-
-      <!-- Logo Autobot (Transformers), amarillo sobre azul -->
-      <div class="hero-autobot" aria-label="Autobot">
-        <svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" role="img">
-          <polygon fill="var(--accent)" points="50,4 56,13 56,4 70,16 63,29 72,40 58,52 60,67 50,104 40,67 42,52 28,40 37,29 30,16 44,4 44,13"/>
-          <polygon fill="var(--bg-0)" points="51,35 63,40 60,47 51,45"/>
-          <polygon fill="var(--bg-0)" points="49,35 37,40 40,47 49,45"/>
-          <polygon fill="var(--bg-0)" points="50,58 54,67 50,86 46,67"/>
-        </svg>
-      </div>
+      <h1 class="hero-name">RAMIRO</h1>
 
       <!-- EDIT: subtítulo -->
-      <p class="hero-sub">Un recorrido por los momentos que compartimos: partidas, pedaladas, cámaras, pantallas y kilómetros de carretera juntos.</p>
+      <p class="hero-sub">Una recopilación de muchas fotos a través de los años.</p>
 
       <!-- EDIT: fecha -->
       <p class="hero-date">Día del Padre 2026</p>
@@ -609,7 +592,7 @@
       <!-- EDIT: título de la sección -->
       <h2><span class="num">37</span> Capturas del tiempo</h2>
       <!-- EDIT: descripción de la sección -->
-      <p>Cada foto, un recuerdo. Desplázate para revivir nuestra historia, año a año.</p>
+      <p>Cada foto es un lindo recuerdo de los dos desde 2004.</p>
     </div>
 
     <div class="timeline" id="timeline">
@@ -630,21 +613,16 @@
     </div>
 
     <div class="closing-card">
-      <!-- Autobot animado en lugar del corazón -->
-      <div class="closing-autobot" aria-label="Autobot">
-        <svg viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" role="img">
-          <polygon fill="var(--accent)" points="50,4 56,13 56,4 70,16 63,29 72,40 58,52 60,67 50,104 40,67 42,52 28,40 37,29 30,16 44,4 44,13"/>
-          <polygon fill="var(--bg-1)" points="51,35 63,40 60,47 51,45"/>
-          <polygon fill="var(--bg-1)" points="49,35 37,40 40,47 49,45"/>
-          <polygon fill="var(--bg-1)" points="50,58 54,67 50,86 46,67"/>
-        </svg>
+      <!-- Cámara animada (en lugar del corazón) -->
+      <div class="closing-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h2l1.2-1.8A2 2 0 0 1 9.9 3.3h4.2a2 2 0 0 1 1.7.9L17 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><circle cx="12" cy="12.5" r="3.4"/></svg>
       </div>
 
       <!-- EDIT: título del cierre -->
-      <h2>Gracias por todo, papá</h2>
+      <h2>Gracias por todo, papito</h2>
       <!-- EDIT: mensaje de cierre -->
-      <p>Por enseñarme a jugar, a pedalear, a mirar a través de una cámara y a no rendirme nunca. Por cada partida, cada película y cada línea de código de esta vida que escribimos juntos.</p>
-      <p>Más que mi padre, eres mi mejor compañero de equipo.</p>
+      <p>Por estar siempre a mi lado y enseñarme tanto. Viendo todas nuestras fotos y viendo todo lo que hemos hecho me hace sentir mucho amor. Siempre has sido un ejemplo de la persona que quiero llegar a ser y si soy quien soy es gracias a ti. Te extraño mucho papito y te amo mucho más. Eres el mejor del mundo.</p>
+      <p>Más que mi papá, eres mi mejor amigo.</p>
 
       <!-- EDIT: firma -->
       <p class="signature">Con mucho cariño,<br><span class="by">Mateo</span></p>
@@ -682,43 +660,43 @@
    El orden de archivos se respeta tal cual (1.jpeg ... 37.jpeg).
 =================================================================== */
 const moments = [
-  { src: "images/1.jpeg", year: "2004", title: "Momento 1", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/2.jpeg", year: "2004", title: "Momento 2", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/3.jpeg", year: "2005", title: "Momento 3", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/1.jpeg", year: "2004", title: "Momento 1", /* EDIT */ description: "La primera selfie", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/2.jpeg", year: "2004", title: "Momento 2", /* EDIT */ description: "Hace muuuuchos años", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/3.jpeg", year: "2005", title: "Momento 3", /* EDIT */ description: "🐸 🐸 🐸", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/4.jpeg", year: "2005", title: "Momento 4", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/5.jpeg", year: "2006", title: "Momento 5", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/5.jpeg", year: "2006", title: "Momento 5", /* EDIT */ description: "En la playita y en la arena", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/6.jpeg", year: "2006", title: "Momento 6", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/7.jpeg", year: "2006", title: "Momento 7", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/8.jpeg", year: "2007", title: "Momento 8", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/9.jpeg", year: "2008", title: "Momento 9", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/10.jpeg", year: "2008", title: "Momento 10", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/11.jpeg", year: "2008", title: "Momento 11", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/12.jpeg", year: "2008", title: "Momento 12", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/8.jpeg", year: "2007", title: "Momento 8", /* EDIT */ description: "Esta foto me encanta", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/9.jpeg", year: "2008", title: "Momento 9", /* EDIT */ description: "Esta foto es super divertidaaaaaa", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/10.jpeg", year: "2008", title: "Momento 10", /* EDIT */ description: "De todas las veces que ibamos a jugar al inter.", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/11.jpeg", year: "2008", title: "Momento 11", /* EDIT */ description: "Un Optimus de regalooooooo", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/12.jpeg", year: "2008", title: "Momento 12", /* EDIT */ description: "En la Joya desde siempreeee", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/13.jpeg", year: "2008", title: "Momento 13", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/14.jpeg", year: "2009", title: "Momento 14", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/15.jpeg", year: "2009", title: "Momento 15", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/16.jpeg", year: "2009", title: "Momento 16", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/17.jpeg", year: "2009", title: "Momento 17", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/18.jpeg", year: "2009", title: "Momento 18", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/19.jpeg", year: "2009", title: "Momento 19", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/20.jpeg", year: "2011", title: "Momento 20", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/21.jpeg", year: "2012", title: "Momento 21", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/19.jpeg", year: "2009", title: "Momento 19", /* EDIT */ description: "Con la Mica fetito", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/20.jpeg", year: "2011", title: "Momento 20", /* EDIT */ description: "Cuando nos fuimos de viaje al norte. Mi primera vez que viaje en avión", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/21.jpeg", year: "2012", title: "Momento 21", /* EDIT */ description: "Siempre has estado para mi...", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/22.jpeg", year: "2013", title: "Momento 22", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/23.jpeg", year: "2015", title: "Momento 23", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/24.jpeg", year: "2019", title: "Momento 24", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/25.jpeg", year: "2020", title: "Momento 25", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/26.jpeg", year: "2021", title: "Momento 26", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/27.jpeg", year: "2022", title: "Momento 27", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/28.jpeg", year: "2022", title: "Momento 28", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/28.jpeg", year: "2022", title: "Momento 28", /* EDIT */ description: "Eres un mate de risa Cholaso, Eres una persona super divertida.", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/29.jpeg", year: "2022", title: "Momento 29", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/30.jpeg", year: "2022", title: "Momento 30", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/31.jpeg", year: "2023", title: "Momento 31", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/31.jpeg", year: "2023", title: "Momento 31", /* EDIT */ description: "...siempre en todos mis logros. Desde pequeño", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/32.jpeg", year: "2023", title: "Momento 32", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
   { src: "images/33.jpeg", year: "2025", title: "Momento 33", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/34.jpeg", year: "2025", title: "Momento 34", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/34.jpeg", year: "2025", title: "Momento 34", /* EDIT */ description: "", /* EDIT */ caption: "El cazador de paltas." }, /* EDIT */
   { src: "images/35.jpeg", year: "2026", title: "Momento 35", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/36.jpeg", year: "2026", title: "Momento 36", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
-  { src: "images/37.jpeg", year: "2026", title: "Momento 37", /* EDIT */ description: "", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/36.jpeg", year: "2026", title: "Momento 36", /* EDIT */ description: "FOTAZO", /* EDIT */ caption: "" }, /* EDIT */
+  { src: "images/37.jpeg", year: "2026", title: "Momento 37", /* EDIT */ description: "", /* EDIT */ caption: "Te amo mucho papito " }, /* EDIT */
 ];
 
 /* ===================================================================

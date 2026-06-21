@@ -6,7 +6,7 @@ con una *timeline* (línea de tiempo) de fotos que se animan al hacer scroll.
 
 ## Características
 
-- **Hero** a pantalla completa con logo Autobot (Transformers) en SVG.
+- **Hero** a pantalla completa con eyebrow, nombre, subtítulo y flecha de scroll.
 - **Timeline** vertical con 37 fotos en formato polaroid, alternadas izquierda/derecha,
   con animaciones de aparición (`IntersectionObserver`) y una línea que se dibuja con el scroll.
 - **Tema** azul marino / negro con acentos amarillos.
